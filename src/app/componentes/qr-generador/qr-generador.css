@@ -1,0 +1,34 @@
+/* Estilos para el generador de QR */
+.container { max-width: 1000px; }
+
+.qr-card {
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.qr-card:hover {
+  border-color: #0d6efd;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15) !important;
+}
+
+@media print {
+  .btn, .card p-4:not(.qr-card), a.btn-primary {
+    display: none !important;
+  }
+
+  .qr-card {
+    page-break-inside: avoid;
+    border: 1px solid #ccc;
+    padding: 20px;
+  }
+
+  .qr-card h6 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container { padding: 0.75rem; }
+  .qr-card { padding: 15px; }
+}

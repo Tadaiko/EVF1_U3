@@ -1,0 +1,81 @@
+<div class="container p-4">
+  <a routerLink="/" class="btn btn-primary position-fixed top-0 end-0 m-3 shadow">
+    <i class="bi bi-house-door-fill me-1"></i> Inicio
+  </a>
+
+  <h2 class="text-center mb-4">📱 Generador de Códigos QR</h2>
+
+  <!-- Formulario para generar QR -->
+  <div class="card p-4 shadow-sm mb-4">
+    <h4>Crear nuevo código QR</h4>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Identificador (Campus/Establecimiento):</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        [(ngModel)]="identificador" 
+        placeholder="ej: lincoyan, acacias2551"
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Estacionamiento:</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        [(ngModel)]="estacionamiento" 
+        placeholder="ej: A1, B2, C3"
+      />
+    </div>
+    <button (click)="generarQR()" class="btn btn-success w-100">
+      Generar QR
+    </button>
+  </div>
+
+  <!-- Lista de QR generados -->
+  <div *ngIf="qrCodes.length > 0" class="card p-4 shadow-sm">
+    <h4 class="mb-3">Códigos QR Generados ({{ qrCodes.length }})</h4>
+    
+    <div class="mb-3">
+      <button (click)="imprimirQR()" class="btn btn-primary me-2">
+        🖨️ Imprimir todos
+      </button>
+    </div>
+
+    <div class="row">
+      <div *ngFor="let qr of qrCodes" class="col-md-4 col-sm-6 mb-4">
+        <div class="card p-3 text-center shadow-sm qr-card" [id]="'qr-' + qr.id">
+          <h6 class="mb-2">
+            <strong>{{ qr.identificador }}</strong> / {{ qr.estacionamiento }}
+          </h6>
+          
+          <!-- Generar QR usando ngx-qrcode -->
+          <div class="mb-2">
+            <img [src]="qr.dataUrl" alt="QR Code" class="img-fluid">
+        </div>
+
+          <small class="text-muted d-block mb-2">{{ qr.url }}</small>
+
+          <div class="d-flex gap-2">
+            <button 
+              (click)="descargarQR(qr.id)" 
+              class="btn btn-sm btn-outline-primary flex-fill"
+            >
+              ⬇️ Descargar
+            </button>
+            <button 
+              (click)="eliminarQR(qr.id)" 
+              class="btn btn-sm btn-outline-danger flex-fill"
+            >
+              🗑️ Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay QR -->
+  <div *ngIf="qrCodes.length === 0" class="alert alert-info text-center mt-4">
+    No hay códigos QR generados aún. ¡Crea uno para empezar!
+  </div>
+</div>

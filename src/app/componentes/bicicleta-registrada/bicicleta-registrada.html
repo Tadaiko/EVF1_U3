@@ -1,0 +1,32 @@
+<div class="container p-4">
+  <a routerLink="/" class="btn btn-primary position-fixed top-0 end-0 m-3 shadow">
+    <i class="bi bi-house-door-fill me-1"></i> Inicio
+  </a>
+
+  <h2 class="text-center mb-3">✅ Bicicleta registrada</h2>
+
+  <div *ngIf="!bicicleta" class="card p-3 shadow-sm text-center">
+    <p class="mb-0">No hay datos de bicicleta disponibles. Volver a <a routerLink="/">inicio</a>.</p>
+  </div>
+
+  <div *ngIf="bicicleta" class="card p-3 shadow-sm">
+    <h3 class="fw-bold">Detalles de la bicicleta</h3>
+    <p><strong>Marca:</strong> {{ bicicleta.marca }}</p>
+    <p><strong>Modelo:</strong> {{ bicicleta.modelo || '—' }}</p>
+    <p><strong>Color:</strong> {{ bicicleta.color }}</p>
+
+    <div class="highlight p-3 mb-3">
+      <p class="mb-1 fw-bold large">Campus / Identificador:</p>
+      <p class="mb-0 fs-5">{{ nombreEstablecimiento || bicicleta.identificador || 'No especificado' }}</p>
+    </div>
+
+    <div class="highlight p-3 mb-3">
+      <p class="mb-1 fw-bold large">Estacionamiento:</p>
+      <p class="mb-0 fs-5">{{ bicicleta.estacionamiento || 'No especificado' }}</p>
+    </div>
+
+    <div class="d-grid gap-2">
+      <a routerLink="/" class="btn btn-primary">Volver al inicio</a>
+    </div>
+  </div>
+</div>

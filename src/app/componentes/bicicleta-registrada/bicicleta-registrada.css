@@ -1,0 +1,10 @@
+/* Estilos para confirmación amigable en móvil */
+.container { max-width: 640px; }
+
+.highlight { background: #f8fafc; border-left: 6px solid #0d6efd; border-radius: 4px; }
+.large { font-size: 0.95rem; }
+
+@media (max-width: 576px) {
+  .container { padding: 1rem; }
+  .highlight { padding: 1rem; }
+}

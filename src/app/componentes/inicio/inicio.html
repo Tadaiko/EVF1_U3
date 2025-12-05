@@ -1,0 +1,88 @@
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Panel de Control</h1>
+  <p class="text-center text-muted mb-5">Selecciona la acción que deseas realizar</p>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <!-- Card Buscar Estudiante -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-person-search fs-1 mb-3 text-primary"></i>
+          <h5 class="card-title">Buscar Estudiante</h5>
+          <p class="card-text text-muted">Ingresa un RUT para ver los datos del estudiante.</p>
+          <a routerLink="/buscar-por-rut" class="btn btn-primary mt-auto">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Buscar Bicicletas -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-bicycle fs-1 mb-3 text-success"></i>
+          <h5 class="card-title">Buscar Bicicletas</h5>
+          <p class="card-text text-muted">Ver todas las bicicletas asociadas a un estudiante.</p>
+          <a routerLink="/buscar-bicicleta-por-rut" class="btn btn-success mt-auto">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Listar Estudiantes -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-people fs-1 mb-3 text-warning"></i>
+          <h5 class="card-title">Listado de Estudiantes</h5>
+          <p class="card-text text-muted">Revisa todos los estudiantes registrados en el sistema.</p>
+          <a routerLink="/estudiante-listar" class="btn btn-warning mt-auto text-dark">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Crear Bicicleta -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-people fs-1 mb-3 text-success"></i>
+          <h5 class="card-title">Registrar Bicicleta</h5>
+          <p class="card-text text-muted">Registra una bicicleta en el establecimiento.</p>
+          <a routerLink="/bicicleta-crear" class="btn btn-success mt-auto">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Listar Bicicleta -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-people fs-1 mb-3 text-warning"></i>
+          <h5 class="card-title">Listado de Bicicleta</h5>
+          <p class="card-text text-muted">Revisa todas las bicicletas registradas en el sistema.</p>
+          <a routerLink="/bicicleta-listar" class="btn btn-warning mt-auto text-dark">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Generar QR -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-qr-code fs-1 mb-3 text-info"></i>
+          <h5 class="card-title">Generar Códigos QR</h5>
+          <p class="card-text text-muted">Crea y descarga códigos QR para los estacionamientos.</p>
+          <a routerLink="/qr-generador" class="btn btn-info mt-auto">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Listado de Bicicletas -->
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 text-center hover-card">
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <i class="bi bi-bicycle fs-1 mb-3 text-info"></i>
+          <h5 class="card-title">Listado de Bicicletas</h5>
+          <p class="card-text text-muted">Ver todas las bicicletas con filtros por estudiante, fecha y más.</p>
+          <a routerLink="/establecimiento-listar-bicicletas" class="btn btn-info mt-auto">Ir <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
